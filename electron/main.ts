@@ -65,4 +65,11 @@ app.on('activate', () => {
   }
 })
 
-app.whenReady().then(createWindow)
+import { startServer } from '../server'
+
+// ... existing code ...
+
+app.whenReady().then(() => {
+  startServer();
+  createWindow();
+})
